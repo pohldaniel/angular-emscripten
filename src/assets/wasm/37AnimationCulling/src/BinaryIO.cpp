@@ -587,10 +587,10 @@ void Utils::MdlcIO::anicToBuffer(const char* in, std::string& animationName, flo
 }
 
 void Utils::Umd2IO::umd2ToBuffer(const char* path, std::array<float, 3> scale, std::vector<float>& vertexBuffer, std::vector<unsigned int>& indexBuffer, uint32_t& stride, std::vector<std::array<float, 4>>& weights, std::vector<std::array<unsigned int, 4>>& joints, std::vector<BoneDescription>& boneDescriptions, BoundingBox& boundingBox) {
+	std::ifstream file(path, std::ios::binary);
+	
 	std::vector<std::array<short, 3>> faces;
 	std::map<std::pair<unsigned int, unsigned int>, std::tuple<unsigned int, unsigned int, std::vector<unsigned int>>> geomteries;
-
-	std::ifstream file(path, std::ios::binary);
 
 	std::string ret;
 	ret.resize(4);

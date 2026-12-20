@@ -30,7 +30,7 @@ AnimationState::AnimationState(const Animation& animation, StateBone* startBone)
 	m_blendWeight(1.0f),
 	m_animationBlendMode(AnimationBlendMode::ABM_LERP){
 
-	setStartBone(nullptr);
+	setStartBone(m_startBone);
 }
 
 AnimationState::~AnimationState() {
