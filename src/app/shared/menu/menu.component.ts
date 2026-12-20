@@ -88,7 +88,9 @@ export class MenuComponent implements OnInit{
       this.router.url == '/webgpu/cpe' ||
       this.router.url == '/webgpu/pristine-grid' ||
       this.router.url == '/webgpu/wireframe-overlay'||
-      this.router.url == '/webgpu/volumetric-texture')
+      this.router.url == '/webgpu/volumetric-texture'||
+      this.router.url == '/webgpu/shape-culling'||
+      this.router.url == '/webgpu/animation-culling')
     {
       this.targetedSubmenu = 'three';
       this.storeTargetedSubmenu = 'three';     
@@ -136,8 +138,10 @@ export class MenuComponent implements OnInit{
     .set(1n << 30n, {target : '/webgpu/cpe', description: 'Compute Particle Easing', descriptionLineBreak: '', class : 'three-twentysix', index : 30} as MenuItem)
     .set(1n << 31n, {target : '/webgpu/pristine-grid', description: 'Pristine Grid', descriptionLineBreak: '', class : 'three-twentyseven', index : 31} as MenuItem)
     .set(1n << 32n, {target : '/webgpu/wireframe-overlay', description: 'Wireframe Overlay', descriptionLineBreak: '', class : 'three-twentyeight', index : 32} as MenuItem)
-    .set(1n << 33n, {target : '/webgpu/volumetric-texture', description: 'Volumetric Texture', descriptionLineBreak: '', class : 'three-thirty', index : 33} as MenuItem);
-    
+    .set(1n << 33n, {target : '/webgpu/volumetric-texture', description: 'Volumetric Texture', descriptionLineBreak: '', class : 'three-thirty', index : 33} as MenuItem)
+    .set(1n << 34n, {target : '/webgpu/shape-culling', description: 'Shape Culling', descriptionLineBreak: '', class : 'three-thirtyone', index : 34} as MenuItem)
+    .set(1n << 35n, {target : '/webgpu/animation-culling', description: 'Animation Culling', descriptionLineBreak: '', class : 'three-thirtytwo', index : 35} as MenuItem);
+
     for(let key of map.keys()) {
       if((this.settings.favorites | key) == this.settings.favorites){
         this.checked.push(true);       

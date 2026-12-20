@@ -34,6 +34,8 @@ import {ComputeParticleEasingComponent} from './pages/webgpu/compute-particle-ea
 import {PristineGridComponent} from './pages/webgpu/pristine-grid/pristine-grid.component';
 import {WireframeOverlayComponent} from './pages/webgpu/wireframe-overlay/wireframe-overlay.component';
 import {VolumetricTextureComponent} from './pages/webgpu/volumetric-texture/volumetric-texture.component';
+import {ShapeCullingComponent} from './pages/webgpu/shape-culling/shape-culling.component';
+import {AnimationCullingComponent} from './pages/webgpu/animation-culling/animation-culling.component';
 
 export const routes: Routes = [
   { path: 'imgui', 
@@ -211,8 +213,18 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data : {showSidebar: true}
   },
+  { path: 'webgpu/shape-culling', 
+    component: ShapeCullingComponent,
+    canActivate: [authGuard],
+    data : {showSidebar: true}
+  },
+  { path: 'webgpu/animation-culling', 
+    component: AnimationCullingComponent,
+    canActivate: [authGuard],
+    data : {showSidebar: true}
+  },
   {
     path: '**',
-    redirectTo: 'webgpu/volumetric-texture'
+    redirectTo: 'webgpu/animation-culling'
   } 
 ];

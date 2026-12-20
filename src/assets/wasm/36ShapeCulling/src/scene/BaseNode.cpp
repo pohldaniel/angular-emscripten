@@ -1,0 +1,150 @@
+#include "BaseNode.h"
+
+BaseNode::BaseNode() : Node(), Object(), m_isDirty(true){
+
+}
+
+BaseNode::BaseNode(const BaseNode& rhs) : Node(rhs)  , Object(rhs){
+	m_isDirty = rhs.m_isDirty;
+}
+
+BaseNode& BaseNode::operator=(const BaseNode& rhs) {
+	Node::operator=(rhs);
+	Object::operator=(rhs);
+	m_isDirty = rhs.m_isDirty;
+	return *this;
+}
+
+BaseNode::BaseNode(BaseNode&& rhs) noexcept : Node(rhs), Object(rhs) {
+	m_isDirty = rhs.m_isDirty;
+}
+
+BaseNode& BaseNode::operator=(BaseNode&& rhs) noexcept {
+	Node::operator=(rhs);
+	Object::operator=(rhs);
+	m_isDirty = rhs.m_isDirty;
+	return *this;
+}
+
+void BaseNode::OnTransformChanged() {
+
+	if (m_isDirty) {
+		return;
+	}
+	
+	for (auto&& child : m_children) {
+		static_cast<BaseNode*>(child.get())->OnTransformChanged();
+	}
+
+	m_isDirty = true;
+}
+
+void BaseNode::setScale(const float sx, const float sy, const float sz) {
+	Object::setScale(sx, sy, sz);
+	OnTransformChanged();
+}
+
+void BaseNode::setScale(const glm::vec3& scale) {
+	Object::setScale(scale);
+	OnTransformChanged();
+}
+
+void BaseNode::setScale(const float s) {
+	Object::setScale(s);
+	OnTransformChanged();
+}
+
+void BaseNode::setPosition(const float x, const float y, const float z) {
+	Object::setPosition(x, y, z);
+	OnTransformChanged();
+}
+
+void BaseNode::setPosition(const glm::vec3& position) {
+	Object::setPosition(position);
+	OnTransformChanged();	
+}
+
+void BaseNode::setOrientation(const glm::vec3& axis, float degrees) {
+	Object::setOrientation(axis, degrees);
+	OnTransformChanged();
+}
+
+void BaseNode::setOrientation(const float degreesX, const float degreesY, const float degreesZ) {
+	Object::setOrientation(degreesX, degreesY, degreesZ);
+	OnTransformChanged();
+}
+
+void BaseNode::setOrientation(const glm::vec3& euler) {
+	Object::setOrientation(euler);
+	OnTransformChanged();
+}
+
+void BaseNode::setOrientation(const glm::quat& orientation) {
+	Object::setOrientation(orientation);
+	OnTransformChanged();
+}
+
+void BaseNode::setOrientation(const float x, const float y, const float z, const float w) {
+	Object::setOrientation(x, y, z, w);
+	OnTransformChanged();
+}
+
+void BaseNode::translate(const glm::vec3& trans) {
+	Object::translate(trans);
+	OnTransformChanged();
+}
+
+void BaseNode::translate(const float dx, const float dy, const float dz) {
+	Object::translate(dx, dy, dz);
+	OnTransformChanged();
+}
+
+void BaseNode::translateRelative(const glm::vec3& trans) {
+	Object::translateRelative(trans);
+	OnTransformChanged();
+}
+
+void BaseNode::translateRelative(const float dx, const float dy, const float dz) {
+	Object::translateRelative(dx, dy, dz);
+	OnTransformChanged();
+}
+
+void BaseNode::scale(const glm::vec3& scale) {
+	Object::scale(scale);
+	OnTransformChanged();
+}
+
+void BaseNode::scale(const float sx, const float sy, const float sz) {
+	Object::scale(sx, sy, sz);
+	OnTransformChanged();
+}
+
+void BaseNode::scale(const float s) {
+	Object::scale(s);
+	OnTransformChanged();
+}
+
+void BaseNode::rotate(const float pitch, const float yaw, const float roll) {
+	Object::rotate(pitch, yaw, roll);
+	OnTransformChanged();
+}
+
+void BaseNode::rotate(const glm::vec3& eulerAngle) {
+	Object::rotate(eulerAngle);
+	OnTransformChanged();
+}
+
+void BaseNode::rotate(const glm::vec3& axis, float degrees) {
+	Object::rotate(axis, degrees);
+	OnTransformChanged();
+}
+
+void BaseNode::rotate(const glm::quat& orientation) {
+	Object::rotate(orientation);
+	OnTransformChanged();
+}
+
+void BaseNode::rotate(const float x, const float y, const float z, const float w) {
+	Object::rotate(x, y, z, w);
+	OnTransformChanged();
+}

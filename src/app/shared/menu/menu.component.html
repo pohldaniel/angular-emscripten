@@ -248,6 +248,20 @@
               </span>
             </button>
           </li>
+          <li id="three-thirtyone" class="list-item-button">
+            <button [attr.tabindex]="router.url=='/webgpu/shape-culling' ? -1 : (storeTargetedSubmenu=='three' ? 0 : -1)" (click)="navigate('/webgpu/shape-culling')" [class.active]="router.url == '/webgpu/shape-culling'">Shape Cullling
+              <span [attr.tabindex]="storeTargetedSubmenu=='two' ? 0 : -1" (click)="updateFavorites($event, 34, checked[34]); $event.stopPropagation();" class="icon-box" aria-label="favorite">
+                <mat-icon aria-hidden="false" aria-label="favorite">{{checked[34] ? 'star' : 'star_outline'}}</mat-icon>                 
+              </span>
+            </button>
+          </li>
+          <li id="three-thirtytwo" class="list-item-button">
+            <button [attr.tabindex]="router.url=='/webgpu/animation-culling' ? -1 : (storeTargetedSubmenu=='three' ? 0 : -1)" (click)="navigate('/webgpu/animation-culling')" [class.active]="router.url == '/webgpu/animation-culling'">Animation Cullling
+              <span [attr.tabindex]="storeTargetedSubmenu=='two' ? 0 : -1" (click)="updateFavorites($event, 35, checked[35]); $event.stopPropagation();" class="icon-box" aria-label="favorite">
+                <mat-icon aria-hidden="false" aria-label="favorite">{{checked[35] ? 'star' : 'star_outline'}}</mat-icon>                 
+              </span>
+            </button>
+          </li>
         </ul>
        </li>
     </ul>
