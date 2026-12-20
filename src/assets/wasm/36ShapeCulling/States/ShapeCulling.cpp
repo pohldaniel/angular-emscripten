@@ -98,7 +98,7 @@ ShapeCulling::ShapeCulling(StateMachine& machine) : State(machine, States::SHAPE
 	m_wgpModels[6].create(m_cone);
 	m_wgpModels[7].create(m_dice);
 
-	wgpContext.addSahderModule("CULLING", "res/shader/culling.wgsl");
+	wgpContext.addSahderModule("CULLING", CULLING, true);
 	wgpContext.createRenderPipeline("CULLING", "RP_CULLING", VL_PTN,
 		{ wgpContext.createBindGroupLayout()
 			.addUniformBuffer(0u, WGPUShaderStage_Vertex, sizeof(Uniforms))
@@ -109,7 +109,7 @@ ShapeCulling::ShapeCulling(StateMachine& machine) : State(machine, States::SHAPE
 		{ DEPTH_STENCIL_STATE | BLEND_STATE | FRAGMENT_STATE, ColorMode::WRITE_RGBA, DepthMode::WRITE, StencilMode::DEFAULT, BlendMode::ALPHA_BLENDING, WGPUTextureFormat_Undefined, WGPUCullMode_Undefined }
 	);
 
-	wgpContext.addSahderModule("OCCLUDER_DEPTH", "res/shader/occluder_depth.wgsl");
+	wgpContext.addSahderModule("OCCLUDER_DEPTH", OCCLUDER, true);
 	wgpContext.createRenderPipeline("OCCLUDER_DEPTH", "RP_OCCLUDER_DEPTH", VL_PTN,
 		{ wgpContext.createBindGroupLayout()
 			.addUniformBuffer(0u, WGPUShaderStage_Vertex, sizeof(Uniforms))

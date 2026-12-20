@@ -14,6 +14,81 @@
 #include "Camera.h"
 #include "TrackBall.h"
 
+#define CULLING                 "struct VertexInput {                                                                       \n \
+                                     @location(0) position: vec3f,                                                          \n \
+                                     @location(1) texcoord: vec2f,                                                          \n \
+                                     @location(2) normal: vec3f                                                             \n \
+                                };                                                                                          \n \
+                                                                                                                            \n \
+                                                                                                                            \n \
+                                struct VertexOutput {                                                                       \n \
+                                     @builtin(position) position: vec4f,                                                    \n \
+                                     @location(1) texcoord: vec2f,                                                          \n \
+                                     @location(2) normal: vec3f,                                                            \n \
+                                     @location(3) color: vec4f                                                              \n \
+                                };                                                                                          \n \
+                                                                                                                            \n \
+                                struct Uniforms {                                                                           \n \
+                                     projection: mat4x4<f32>,                                                               \n \
+                                     view: mat4x4<f32>,                                                                     \n \
+                                     env: mat4x4<f32>,                                                                      \n \
+                                     model: mat4x4<f32>,                                                                    \n \
+                                     normal: mat4x4<f32>,                                                                   \n \
+                                     color: vec4<f32>,                                                                      \n \
+                                     camPos: vec3<f32>,                                                                     \n \
+                                     lightVP: mat4x4<f32>,                                                                  \n \
+                                     shadow: mat4x4<f32>,                                                                   \n \
+                                     lightPos: vec3<f32>                                                                    \n \
+                                }                                                                                           \n \
+                                                                                                                            \n \
+                                @group(0) @binding(0) var<uniform> uniforms : Uniforms;                                     \n \
+                                @group(0) @binding(1) var<storage, read> modelMatrices : array<mat4x4<f32>>;                \n \
+                                                                                                                            \n \
+                                                                                                                            \n \
+                                @vertex                                                                                     \n \
+                                fn vs_main(in : VertexInput, @builtin(instance_index) instanceIdx : u32) -> VertexOutput {  \n \
+                                     let model = modelMatrices[instanceIdx];                                                \n \
+                                     var out: VertexOutput;                                                                 \n \
+                                     out.position = uniforms.projection * uniforms.view * model * vec4f(in.position, 1.0);  \n \
+                                     out.normal = (model * vec4f(in.normal, 0.0)).xyz;                                      \n \
+                                     out.texcoord = in.texcoord;                                                            \n \
+                                     out.color = uniforms.color;                                                            \n \
+                                     return out;                                                                            \n \
+                                }                                                                                           \n \
+                                                                                                                            \n \
+                                @fragment                                                                                   \n \
+                                fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {                                    \n \
+                                     return vec4f(in.normal, 1.0);                                                          \n \
+                                }"
+
+#define OCCLUDER                 "struct VertexInput {                                                                                  \n \
+                                      @location(0) position: vec3f,                                                                     \n \
+                                      @location(1) texcoord: vec2f,                                                                     \n \
+                                      @location(2) normal: vec3f                                                                        \n \
+                                  };                                                                                                    \n \
+                                                                                                                                        \n \
+                                  struct Uniforms {                                                                                     \n \
+                                      projection: mat4x4<f32>,                                                                          \n \
+                                      view: mat4x4<f32>,                                                                                \n \
+                                      env: mat4x4<f32>,                                                                                 \n \
+                                      model: mat4x4<f32>,                                                                               \n \
+                                      normal: mat4x4<f32>,                                                                              \n \
+                                      color: vec4<f32>,                                                                                 \n \
+                                      camPos: vec3<f32>,                                                                                \n \
+                                      lightVP: mat4x4<f32>,                                                                             \n \
+                                      shadow: mat4x4<f32>,                                                                              \n \
+                                      lightPos: vec3<f32>                                                                               \n \
+                                  }                                                                                                     \n \
+                                                                                                                                        \n \
+                                  @group(0) @binding(0) var<uniform> uniforms: Uniforms;                                                \n \
+                                  @group(0) @binding(1) var<storage, read> modelMatrices : array<mat4x4<f32>>;                          \n \
+                                                                                                                                        \n \
+                                  @vertex                                                                                               \n \
+                                  fn vs_main(in: VertexInput, @builtin(instance_index) instanceIdx: u32) -> @builtin(position) vec4f {  \n \
+                                      let model = modelMatrices[instanceIdx];                                                           \n \
+                                      return uniforms.projection * uniforms.view * model * vec4f(in.position, 1.0);                     \n \
+                                  }"
+
 class ShapeCulling : public State {
 
 public:
