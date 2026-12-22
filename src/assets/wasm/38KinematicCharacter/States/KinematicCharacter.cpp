@@ -22,7 +22,7 @@ KinematicCharacter::KinematicCharacter(StateMachine& machine) : State(machine, S
 
     float aspect = static_cast<float>(Application::Width) / static_cast<float>(Application::Height);
 	m_camera.perspective(glm::radians(45.0f), aspect, 0.1f, 1000.0f);
-	m_camera.orthographic(-80.0f * aspect, 80.0f * aspect, -80.0f, 80.0f, -1000.0f, 1000.0f);
+	m_camera.orthographic(-80.0f * aspect, 80.0f * aspect, -80.0f, 80.0f, 1000.0f, -1000.0f);
 	m_camera.lookAt(glm::vec3(0.0f, 5.0f, -60.0f) + glm::vec3(0.0f, 0.0f, m_distance), glm::vec3(0.0f, 5.0f, -60.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 	m_camera.setRotationSpeed(m_rotationSpeed);
 	m_camera.setMovingSpeed(15.0f);
