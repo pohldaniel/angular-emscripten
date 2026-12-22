@@ -9,10 +9,10 @@
 #include "../Mesh.h"
 
 #include "../Material.h"
+#include "../BoundingBox.h"
 #include "BoneDescription.h"
 #include "AnimationState.h"
 #include "Bone.h"
-#include "BoundingBox.h"
 
 struct Animatable {
 
@@ -44,7 +44,6 @@ struct WeightData {
 };
 
 struct aiNode;
-class Bone;
 class AnimatedMesh;
 class AnimatedModel : public Model, public Animatable {
 

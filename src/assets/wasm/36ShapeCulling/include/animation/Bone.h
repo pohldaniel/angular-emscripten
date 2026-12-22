@@ -44,6 +44,7 @@ public:
 	bool isRootBone() const;
 	void setHasParent(bool hasParent);
 	void rotate(float pitch, float yaw, float roll);
+	Bone* findChild(const std::string& name, bool recursive) const override;
 
 	const glm::mat4& getWorldTransformation() const;
 	const glm::mat4& getTransformationSOP() const;
@@ -51,7 +52,6 @@ public:
 protected:
 
 	void OnTransformChanged();
-	Bone* findChild(const std::string& name, bool recursive) const override;
 
 private:
 	

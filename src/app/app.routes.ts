@@ -36,6 +36,7 @@ import {WireframeOverlayComponent} from './pages/webgpu/wireframe-overlay/wirefr
 import {VolumetricTextureComponent} from './pages/webgpu/volumetric-texture/volumetric-texture.component';
 import {ShapeCullingComponent} from './pages/webgpu/shape-culling/shape-culling.component';
 import {AnimationCullingComponent} from './pages/webgpu/animation-culling/animation-culling.component';
+import {KinematicCharacterComponent} from './pages/webgpu/kinematic-character/kinematic-character.component';
 
 export const routes: Routes = [
   { path: 'imgui', 
@@ -223,8 +224,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data : {showSidebar: true}
   },
+  { path: 'webgpu/kinematic-character', 
+    component: KinematicCharacterComponent,
+    canActivate: [authGuard],
+    data : {showSidebar: true}
+  },
   {
     path: '**',
-    redirectTo: 'webgpu/animation-culling'
+    redirectTo: 'webgpu/kinematic-character'
   } 
 ];
