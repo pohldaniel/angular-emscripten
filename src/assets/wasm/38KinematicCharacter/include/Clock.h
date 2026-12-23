@@ -16,6 +16,14 @@ public:
 		begin = end;
 	}
 
+	inline void offsetEnd(unsigned int offset) {
+		end = end + std::chrono::milliseconds(offset);
+	}
+
+	inline void offsetBegin(unsigned int offset) {
+		begin = begin - std::chrono::milliseconds(offset);
+	}
+
 	inline void reset(unsigned int intervall) {
 		end = end + std::chrono::milliseconds(intervall);
 		begin = end;
