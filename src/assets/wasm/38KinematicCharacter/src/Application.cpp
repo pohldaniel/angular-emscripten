@@ -5,7 +5,7 @@
 #include <imgui_impl_glfw.h>
 
 #include <WebGPU/WgpContext.h>
-#include <Physics/Physics.h>
+#include <Physics/BltContext.h>
 #include <States/KinematicCharacter.h>
 
 #include "Application.h"
@@ -14,7 +14,7 @@
 
 GLFWwindow* Application::Window = nullptr;
 StateMachine* Application::Machine = nullptr;
-std::unique_ptr<Physics> Application::physics = nullptr;
+
 int Application::Width;
 int Application::Height;
 double Application::Time;
@@ -48,10 +48,10 @@ void Application::MessageLoop(void *arg) {
 Application::Application(float& dt, float& fdt) : fdt(fdt), dt(dt), last(0.0) {
   Application::Width = 640;
   Application::Height = 480;
-  Application::physics = std::make_unique<Physics>();
   
   initWindow();
   initWebGPU();
+  bltInit();
   initImGUI();
 
   glfwSetWindowUserPointer(Window, this);
@@ -156,6 +156,7 @@ void Application::OnSurfaceChange(){
 
 void Application::Cleanup(){
   delete Machine;
+  bltShutDown();
   wgpShutDown();
   ImGui_ImplWGPU_Shutdown();
   ImGui_ImplGlfw_Shutdown();

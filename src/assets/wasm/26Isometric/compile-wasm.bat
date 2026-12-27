@@ -61,8 +61,8 @@ emcc^
  Sound/EMEffect.cpp^
  Sound/OpenALEffect.cpp^
  Sound/SoundEffect.cpp^
- Physics/Physics.cpp^
- Physics/DebugDrawer.cpp^
+ Physics/BltContext.cpp^
+ Physics/BltDebugDrawer.cpp^
  states/StateMachine.cpp^
  states/Isometric.cpp^
  libimgui.a^

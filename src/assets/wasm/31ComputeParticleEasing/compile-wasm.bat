@@ -60,8 +60,8 @@ emcc^
  Nuklear/NkCalculator.cpp^
  Nuklear/NkNodeEditor.cpp^
  Nuklear/NkJoystick.cpp^
- Physics/Physics.cpp^
- Physics/DebugDrawer.cpp^
+ Physics/BltContext.cpp^
+ Physics/BltDebugDrawer.cpp^
  states/StateMachine.cpp^
  states/ComputeParticleEasing.cpp^
  libimgui.a^
