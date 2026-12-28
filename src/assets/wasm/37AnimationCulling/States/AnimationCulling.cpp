@@ -85,7 +85,7 @@ AnimationCulling::AnimationCulling(StateMachine& machine) : State(machine, State
 		}
 	}
 
-	wgpContext.addSahderModule("ANIMATION", "res/shader/animation_new.wgsl");
+	wgpContext.addSahderModule("ANIMATION", "res/shader/animation.wgsl");
 	wgpContext.createRenderPipeline("ANIMATION", "RP_ANIMATION", VL_PTNWJ, 
 		{ wgpContext.createBindGroupLayout()
 			.addUniformBuffer(0u, WGPUShaderStage_Vertex, sizeof(Uniforms))
@@ -107,8 +107,10 @@ AnimationCulling::~AnimationCulling() {
 	delete m_scene;
 	delete m_octree;
 
+	AnimatedEntity::DestroySkinBuffer();
 	WgpDebugRenderer::Get().shutDown();
 	WorkQueue::Shutdown();
+	AnimationManager::Get().clear();
 }
 
 void AnimationCulling::fixedUpdate() {
