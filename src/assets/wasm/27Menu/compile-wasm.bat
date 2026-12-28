@@ -25,6 +25,7 @@ emcc^
  src/Keyboard.cpp^
  src/Material.cpp^
  src/Transform.cpp^
+ src/BoundingBox.cpp^
  src/Mesh.cpp^
  src/Model.cpp^
  src/ObjModel.cpp^

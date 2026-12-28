@@ -9,7 +9,9 @@
 #include <glm/gtx/transform.hpp>
 #include <glm/gtx/quaternion.hpp>
 
-class Bone  {
+#include "AnimationState.h"
+
+class Bone : public StateBone {
 
 	friend class AnimatedMesh;
 	friend class AnimatedModel;
@@ -22,7 +24,6 @@ public:
 	
 	void countChildBones();
 
-	bool animationEnabled() const;
 	size_t getNumChildBones() const;
 
 	void setPosition(const glm::vec3& position);
@@ -32,17 +33,18 @@ public:
 	void setName(const std::string& name);
 	void setParent(Bone* node);
 	void setIsRootBone(bool rootBone);
-	void setAnimationEnabled(bool enable);
 	void setTransformSilent(const glm::vec3& position, const glm::quat& rotation, const glm::vec3& scale);
-	void setTransform(const glm::vec3& position, const glm::quat& rotation, const glm::vec3& scale);
+	void setTransform(const glm::vec3& position, const glm::quat& rotation, const glm::vec3& scale) override;
 
-	const glm::vec3& getPosition() const; 
-	const glm::quat& getOrientation() const;
-	const glm::vec3& getScale() const;
+	const glm::vec3& getPosition() const override; 
+	const glm::quat& getOrientation() const override;
+	const glm::vec3& getScale() const override;
+	const std::string& getName() const override;
 
 	bool isRootBone() const;
 	void setHasParent(bool hasParent);
 	void rotate(float pitch, float yaw, float roll);
+	Bone* findChild(const std::string& name, bool recursive) const override;
 
 	const glm::mat4& getWorldTransformation() const;
 	const glm::mat4& getTransformationSOP() const;
@@ -50,15 +52,13 @@ public:
 protected:
 
 	void OnTransformChanged();
-	const std::string& getName() const;
 
 private:
 	
 	Bone* addChild(Bone* node);
 	void eraseChild(Bone* child);
 	void eraseAllChildren(size_t offset = 0u);
-	Bone* findChild(const std::string& name, bool recursive) const;
-
+	
 	Bone* m_parent;
 	std::list<std::unique_ptr<Bone>> m_children;
 
