@@ -8,6 +8,7 @@ emcc^
  src/animation/AnimationState.cpp^
  src/animation/AnimatedModel.cpp^
  src/animation/AnimationController.cpp^
+ src/animation/Animatable.cpp^
  src/ui/UiContext.cpp^
  src/ui/Widget.cpp^
  src/ui/Empty.cpp^

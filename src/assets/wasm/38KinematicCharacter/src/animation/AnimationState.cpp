@@ -29,7 +29,6 @@ AnimationState::AnimationState(const Animation& animation, StateBone* startBone)
 	m_looped(false),
 	m_blendWeight(1.0f),
 	m_animationBlendMode(AnimationBlendMode::ABM_LERP){
-
 	setStartBone(m_startBone);
 }
 

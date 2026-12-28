@@ -9,6 +9,7 @@ emcc^
  src/animation/AnimationState.cpp^
  src/animation/AnimatedModel.cpp^
  src/animation/AnimationController.cpp^
+ src/animation/Animatable.cpp^
  src/Object.cpp^
  src/BinaryIO.cpp^
  src/Fade.cpp^

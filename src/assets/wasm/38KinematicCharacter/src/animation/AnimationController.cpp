@@ -1,4 +1,5 @@
-#include "AnimatedModel.h"
+#include <algorithm>
+#include "Animatable.h"
 #include "AnimationController.h"
 
 AnimationController::AnimationController(Animatable* animatable) : m_animatable(animatable) {
@@ -22,7 +23,6 @@ void AnimationController::update(float dt) {
 			remove = true;
 		}else {
 			if (ctrl.m_speed != 0.0f) {
-
 				state->addTime(ctrl.m_speed * dt);
 			}
 

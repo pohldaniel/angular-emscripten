@@ -3,13 +3,17 @@
 #include <string>
 #include <vector>
 #include <functional>
+#include <memory>
 
 #include "../Model.h"
 #include "../Mesh.h"
 
 #include "../Material.h"
+#include "../BoundingBox.h"
 #include "BoneDescription.h"
 #include "AnimationState.h"
+#include "Bone.h"
+#include "Animatable.h"
 
 struct WeightData {
 	unsigned int vertexId;
@@ -24,9 +28,8 @@ struct WeightData {
 };
 
 struct aiNode;
-class Bone;
 class AnimatedMesh;
-class AnimatedModel : public Model {
+class AnimatedModel : public Model, public Animatable {
 
 	friend class AnimatedMesh;
 	friend class AnimationController;
@@ -42,6 +45,7 @@ public:
 	void cleanup();
 
 	void loadModel(const std::vector<std::string>& fileNames, short addVirtualRoots = 0);
+	void loadModelUmd2(const std::string& path, short addVirtualRoots = 0);
 	void loadModelAssimp(const std::string& path, short addVirtualRoots = 0, bool reverseBoneList = false);
 	
 	void rotate(float pitch, float yaw, float roll);
@@ -52,32 +56,18 @@ public:
 	void setScale(float sx, float sy, float sz);
 	void setOrientation(float pitch, float yaw, float roll);
 	void setOrientation(glm::quat orientation);
-	void setHasAnimationController(bool hasAnimationController);
 
 	const glm::quat& getOrientation() const;
-
-	AnimationState* findAnimationState(const Animation& animation) const;
-	AnimationState* findAnimationState(const std::string& name) const;
-	AnimationState* addAnimationState(const Animation& animation);
-	AnimationState* addAnimationStateFront(const Animation& animation);
-
-	AnimationState* getAnimationState(size_t index) const;
-	void removeAnimationState(const Animation& animation);
-	void removeAnimationState(const std::string& name);
-	void removeAnimationState(const AnimationState* state);
-	void removeAllAnimationStates();
 
 	unsigned int getStride() const override;
 	const Mesh* getMesh(unsigned short index = 0u) const;
 	const std::vector<Mesh*>& getMeshes() const;
 	const glm::mat4& getWorldTransformation() const;
 	Mesh* mesh(unsigned short index = 0u) const;
-
-	std::vector<std::shared_ptr<AnimationState>>& animationStates();
+	const BoundingBox& getBoundingBox() const;
 
 private:
 
-	void OnAnimationOrderChanged();
 	aiNode* searchNode(aiNode* node, std::vector<std::string>& boneList);
 	void fetchAiHierarchy(aiNode* node, std::vector<BoneDescription>& boneDescriptions, int parentIndex = 0);
 	void printAiHierarchy(aiNode* node);
@@ -87,10 +77,7 @@ private:
 	bool m_hasTextureCoords, m_hasNormals, m_hasTangents, m_hasMaterial;
 	bool m_isStacked;
 
-	bool m_animationOrderDirty, m_hasAnimationController;
-	std::vector<std::shared_ptr<AnimationState>> m_animationStates;
-
-	static bool CompareAnimationStates(const std::shared_ptr<AnimationState>& lhs, const std::shared_ptr<AnimationState>& rhs);
+	BoundingBox m_boundingBox;
 };
 
 class AnimatedMesh : public Mesh {
