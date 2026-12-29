@@ -1035,6 +1035,8 @@ void wgpDraw() {
 
 	if (wgpContext.OnPostDraw)
 		wgpContext.OnPostDraw();
+
+	wgpuInstanceProcessEvents(wgpContext.instance);
 }
 
 void wgpSubmitQueue() {

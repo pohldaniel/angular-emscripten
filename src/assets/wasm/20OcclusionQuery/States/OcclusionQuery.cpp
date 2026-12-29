@@ -208,17 +208,13 @@ void OcclusionQuery::OnDraw(const WGPUCommandEncoder& commandEncoder, const WGPU
 
 void OcclusionQuery::OnPostDraw() {
 	if (wgpuBufferGetMapState(m_resultBuffer.getBuffer()) == WGPUBufferMapState_Unmapped) {
-		std::tuple<bool, WgpBuffer&, std::vector<Scene>&> userdata = {false, m_resultBuffer, m_scenes};
 		WGPUBufferMapCallbackInfo bufferMapCallbackInfo = {};
 		bufferMapCallbackInfo.callback = OnMapBuffer;
 		bufferMapCallbackInfo.mode = WGPUCallbackMode_AllowProcessEvents;
-		bufferMapCallbackInfo.userdata1 = &userdata;
+		bufferMapCallbackInfo.userdata1 = &m_resultBuffer;
+		bufferMapCallbackInfo.userdata2 = &m_scenes;
 
-		wgpuBufferMapAsync(m_resultBuffer.getBuffer(), WGPUMapMode_Read, 0u, wgpuBufferGetSize(m_resultBuffer.getBuffer()), bufferMapCallbackInfo);
-		while (!std::get<0>(userdata)) {
-			wgpuInstanceProcessEvents(wgpContext.instance);
-			emscripten_sleep(5);
-		}
+		wgpuBufferMapAsync(m_resultBuffer.getBuffer(), WGPUMapMode_Read, 0u, 6u * sizeof(uint64_t), bufferMapCallbackInfo);
 	}
 }
 
@@ -394,17 +390,17 @@ void OcclusionQuery::UpdateScene(Scene& scene, const glm::vec3& position, float 
 
 void OcclusionQuery::OnMapBuffer(WGPUMapAsyncStatus status, WGPUStringView message, void* userdata1, void* userdata2) {
 	if (status == WGPUMapAsyncStatus_Success) {
-		std::tuple<bool, WgpBuffer&, std::vector<Scene>&>* userdata = static_cast<std::tuple<bool, WgpBuffer&, std::vector<Scene>&>*>(userdata1);
-		WgpBuffer& buffer = std::get<1>(*userdata);
-		std::vector<Scene>& scenes = std::get<2>(*userdata);
-		uint64_t const* mapping = (uint64_t*)wgpuBufferGetConstMappedRange(buffer.getBuffer(), 0u, 6u * sizeof(uint64_t));
+		WgpBuffer* buffer = static_cast<WgpBuffer*>(userdata1);
+		std::vector<Scene>& scenes = *static_cast<std::vector<Scene>*>(userdata2);
+
+		uint64_t const* mapping = (uint64_t*)wgpuBufferGetConstMappedRange(buffer->getBuffer(), 0u, 6u * sizeof(uint64_t));
+
 		for (uint32_t i = 0; i < 6u; ++i) {
 			scenes[i].isVisible = mapping[i] > 0;
 		}
 
-		wgpuBufferUnmap(buffer.getBuffer());
-		std::get<0>(*userdata) = true;
+		wgpuBufferUnmap(buffer->getBuffer());
 	}else {
-		printf("Buffer error: %s", message.data);
+		printf("Buffer message: %s", message.data);
 	}
 }
