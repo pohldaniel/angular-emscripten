@@ -211,7 +211,7 @@ void Cubes::OnDraw(const WGPUCommandEncoder& commandEncoder, const WGPURenderPas
 
 	if(m_debugPhysic)
 	{
-		bltDebugDrawWorld(commandEncoder, renderPassDescriptor);
+		bltDebugDrawerOnDraw(commandEncoder, renderPassDescriptor);
 	}
 
 	if (m_drawUi)
