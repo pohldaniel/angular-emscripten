@@ -19,6 +19,7 @@ emcc^
  src/AssimpModel.cpp^
  src/Camera.cpp^
  src/CharacterSet.cpp^
+ src/Random.cpp^
  src/Application.cpp^
  src/main.cpp^
  Shape/Capsule.cpp^

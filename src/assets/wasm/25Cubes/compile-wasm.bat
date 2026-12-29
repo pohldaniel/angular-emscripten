@@ -24,6 +24,7 @@ emcc^
  src/AssimpModel.cpp^
  src/Camera.cpp^
  src/CharacterSet.cpp^
+ src/Random.cpp^
  src/Application.cpp^
  src/bullet_store.cpp^
  src/main.cpp^
