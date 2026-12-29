@@ -8,6 +8,7 @@
 #  include <emscripten.h>
 #endif
 #include "WgpUtils.h"
+#include "WgpDebugRenderer.h"
 
 #define WGPU_STR(str) { str, sizeof(str) - 1 }
 #define STRVIEW(str) WGPUStringView{ str, sizeof(str) - 1 }
@@ -205,6 +206,8 @@ struct WgpContext {
 	WGPUSurfaceCapabilities surfaceCapabilities;
 	WGPUTextureFormat depthFormat = WGPUTextureFormat::WGPUTextureFormat_Depth24PlusStencil8;
 	WGPUTextureFormat colorFormat = WGPUTextureFormat::WGPUTextureFormat_BGRA8Unorm;
+
+	WgpDebugRenderer debugRenderer;
 
 	std::unordered_map<std::string, WGPUComputePipeline> computePipelines;
 	std::unordered_map<std::string, WGPURenderPipeline> renderPipelines;

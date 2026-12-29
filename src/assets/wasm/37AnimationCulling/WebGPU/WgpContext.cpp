@@ -727,6 +727,9 @@ void wgpCleanState() {
 }
 
 void wgpShutDown() {
+	if (wgpContext.debugRenderer.isInitialized())
+        wgpContext.debugRenderer.shutDown();
+		
 	wgpPipelineLayoutsRelease();
 	wgpPipelinesRelease();
 	wgpSamplersRelease();
