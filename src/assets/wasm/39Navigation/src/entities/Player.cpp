@@ -1,0 +1,27 @@
+#include "Player.h"
+
+Player::Player(btCollisionObject* collisionObject, AnimatedModel& model) : CollisionNode(collisionObject), model(model){
+    m_collisionObject->setUserPointer(this);
+}
+
+Player::~Player() {
+
+}
+
+void Player::update(float dt) {
+   
+}
+
+void Player::fixedUpdate(float fdt) {
+    if (!m_isActive) return;
+  
+    m_collisionObject->setWorldTransform(BltContext::BtTransform(getPosition() + glm::vec3(0.0f, 0.4f, 0.0f)));
+}
+
+void Player::translate(float dx, float dy, float dz) {
+    model.translate(dx, dy, dz);
+}
+
+const glm::vec3& Player::getPosition() const {
+    return static_cast<const AnimatedMesh*>(model.getMesh())->getRootBone()->getPosition();
+}

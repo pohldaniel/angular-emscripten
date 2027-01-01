@@ -37,6 +37,7 @@ import {VolumetricTextureComponent} from './pages/webgpu/volumetric-texture/volu
 import {ShapeCullingComponent} from './pages/webgpu/shape-culling/shape-culling.component';
 import {AnimationCullingComponent} from './pages/webgpu/animation-culling/animation-culling.component';
 import {KinematicCharacterComponent} from './pages/webgpu/kinematic-character/kinematic-character.component';
+import {NavigationComponent} from './pages/webgpu/navigation/navigation.component';
 
 export const routes: Routes = [
   { path: 'imgui', 
@@ -229,8 +230,13 @@ export const routes: Routes = [
     canActivate: [authGuard],
     data : {showSidebar: true}
   },
+  { path: 'webgpu/navigation', 
+    component: NavigationComponent,
+    canActivate: [authGuard],
+    data : {showSidebar: true}
+  },
   {
     path: '**',
-    redirectTo: 'webgpu/kinematic-character'
+    redirectTo: 'webgpu/navigation'
   } 
 ];
