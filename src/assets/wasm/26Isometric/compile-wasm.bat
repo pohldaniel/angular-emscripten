@@ -66,6 +66,7 @@ emcc^
  Sound/SoundEffect.cpp^
  Physics/BltContext.cpp^
  Physics/BltDebugDrawer.cpp^
+ Physics/BltMousePicker.cpp^
  states/StateMachine.cpp^
  states/Isometric.cpp^
  libimgui.a^

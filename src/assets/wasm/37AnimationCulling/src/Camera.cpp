@@ -165,8 +165,8 @@ void Camera::lookAt(const glm::vec3& eye, const glm::vec3& target, const glm::ve
 
 void Camera::lookAt(float distance, float pitch, float yaw){
 	m_distance = distance;
-	m_accumPitchDegrees = pitch;	
-    m_accumYawDegrees = yaw;
+	m_accumPitchDegrees = pitch;
+	m_accumYawDegrees = yaw;
 
 	pitch = glm::radians(pitch);
 	yaw = glm::radians(yaw);
@@ -384,6 +384,30 @@ float Camera::getTanFov() const {
 
 float Camera::getRotationSpeed() const {
 	return m_rotationSpeed;
+}
+
+float Camera::getLeftOrthographic() const {
+	return -(1.0f / m_orthMatrix[0][0]) * (1.0f + m_orthMatrix[3][0]);
+}
+
+float Camera::getRightOrthographic() const {
+	return (1.0f / m_orthMatrix[0][0]) * (1.0f - m_orthMatrix[3][0]);
+}
+
+float Camera::getBottomOrthographic() const {
+	return -(1.0f / m_orthMatrix[1][1]) * (1.0f + m_orthMatrix[3][1]);
+}
+
+float Camera::getTopOrthographic() const {
+	return (1.0f / m_orthMatrix[1][1]) * (1.0f - m_orthMatrix[3][1]);
+}
+
+float Camera::getNearOrthographic() const {
+	return (1.0f / m_orthMatrix[2][2]) * (1.0f - m_orthMatrix[3][2]);
+}
+
+float Camera::getFarOrthographic() const {
+	return -(1.0f / m_orthMatrix[2][2]) * (1.0f + m_orthMatrix[3][2]);
 }
 
 const glm::mat4& Camera::getPerspectiveMatrix() const{

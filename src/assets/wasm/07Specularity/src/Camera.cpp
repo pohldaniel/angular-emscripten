@@ -165,8 +165,8 @@ void Camera::lookAt(const glm::vec3& eye, const glm::vec3& target, const glm::ve
 
 void Camera::lookAt(float distance, float pitch, float yaw){
 	m_distance = distance;
-	m_accumPitchDegrees = pitch;	
-    m_accumYawDegrees = yaw;
+	m_accumPitchDegrees = pitch;
+	m_accumYawDegrees = yaw;
 
 	pitch = glm::radians(pitch);
 	yaw = glm::radians(yaw);
@@ -276,6 +276,13 @@ void Camera::rotate(float yaw, float pitch) {
 	fillTranslationPart();
 }
 
+void Camera::rotate(float yaw, float pitch, const glm::vec3& target) {
+	rotateFirstPerson(yaw * m_rotationSpeed, pitch * m_rotationSpeed);
+	orthogonalize();
+	m_eye = target - m_distance * m_viewDir;
+	fillTranslationPart();
+}
+
 void Camera::rotateFirstPerson(float yaw, float pitch){
 
 	m_accumPitchDegrees += pitch;
@@ -291,20 +298,16 @@ void Camera::rotateFirstPerson(float yaw, float pitch){
 		m_accumPitchDegrees = -90.0f;
 	}
 	
-	glm::mat4 rotMtx;
-
 	// Rotate camera's existing x and z axes about the world y axis.
 	if (yaw != 0.0f){
-		rotMtx = glm::rotate(rotMtx, glm::radians(yaw), WORLD_YAXIS);
+		glm::mat4 rotMtx = glm::rotate(glm::radians(yaw), WORLD_YAXIS);
 		m_xAxis = rotMtx * glm::vec4(m_xAxis, 0.0f);
 		m_zAxis = rotMtx * glm::vec4(m_zAxis, 0.0f);
 	}
 
 	// Rotate camera's existing y and z axes about its existing x axis.
 	if (pitch != 0.0f){
-		//rotMtx.rotate(m_xAxis, pitch);
-		rotMtx = glm::mat4(1.0f);
-		rotMtx = glm::rotate(rotMtx, glm::radians(pitch), m_xAxis);
+		glm::mat4 rotMtx = glm::rotate(glm::radians(pitch), m_xAxis);
 		m_yAxis = rotMtx * glm::vec4(m_yAxis, 0.0f);
 		m_zAxis = rotMtx * glm::vec4(m_zAxis, 0.0f);
 	}
@@ -355,6 +358,18 @@ void Camera::setMovingSpeed(float movingSpeed){
 	m_movingSpeed = movingSpeed;
 }
 
+void Camera::setDistance(float distance) {
+	m_distance = distance;
+	m_eye = m_target - m_distance * m_viewDir;
+	fillTranslationPart();
+}
+
+void Camera::setTarget(const glm::vec3& target) {
+	m_target = target;
+	m_eye = m_target - m_distance * m_viewDir;
+	fillTranslationPart();
+}
+
 float Camera::getFar() const {
 	return m_persMatrix[3][2] / (m_persMatrix[2][2] + 1);
 }
@@ -365,6 +380,34 @@ float Camera::getNear() const {
 
 float Camera::getTanFov() const {
 	return 1.0f / m_persMatrix[1][1];
+}
+
+float Camera::getRotationSpeed() const {
+	return m_rotationSpeed;
+}
+
+float Camera::getLeftOrthographic() const {
+	return -(1.0f / m_orthMatrix[0][0]) * (1.0f + m_orthMatrix[3][0]);
+}
+
+float Camera::getRightOrthographic() const {
+	return (1.0f / m_orthMatrix[0][0]) * (1.0f - m_orthMatrix[3][0]);
+}
+
+float Camera::getBottomOrthographic() const {
+	return -(1.0f / m_orthMatrix[1][1]) * (1.0f + m_orthMatrix[3][1]);
+}
+
+float Camera::getTopOrthographic() const {
+	return (1.0f / m_orthMatrix[1][1]) * (1.0f - m_orthMatrix[3][1]);
+}
+
+float Camera::getNearOrthographic() const {
+	return (1.0f / m_orthMatrix[2][2]) * (1.0f - m_orthMatrix[3][2]);
+}
+
+float Camera::getFarOrthographic() const {
+	return -(1.0f / m_orthMatrix[2][2]) * (1.0f + m_orthMatrix[3][2]);
 }
 
 const glm::mat4& Camera::getPerspectiveMatrix() const{

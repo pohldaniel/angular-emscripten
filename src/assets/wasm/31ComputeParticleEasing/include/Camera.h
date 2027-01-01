@@ -21,21 +21,32 @@ public:
 	void lookAt(const glm::vec3& eye, const glm::vec3& target, const glm::vec3& up);
 	void lookAt(float distance, float pitch, float yaw);
 	void lookAt(float distance, float pitch, float yaw, float roll);
-
+	
 	void move(const glm::vec3& direction);
 	void move(float distance);
 
 	void rotateY(float degrees);
 	virtual void rotate(float yaw, float pitch);
+	void rotate(float yaw, float pitch, const glm::vec3& target);
 
     void setPosition(float x, float y, float z, bool observe = false);
     void setPosition(const glm::vec3& position, bool observe = false);
     void setRotationSpeed(float rotationSpeed);
 	void setMovingSpeed(float movingSpeed);
+	void setDistance(float distance);
+	void setTarget(const glm::vec3& target);
 
 	float getFar() const;
 	float getNear() const;
 	float getTanFov() const;
+	float getRotationSpeed() const;
+	
+	float getLeftOrthographic() const;
+	float getRightOrthographic() const;
+	float getBottomOrthographic() const;
+	float getTopOrthographic() const;
+	float getNearOrthographic() const;
+	float getFarOrthographic() const;
 
     const glm::mat4& getViewMatrix() const;
 	const glm::mat4& getInvViewMatrix() const;
@@ -49,10 +60,10 @@ public:
 	const glm::vec3& getCamY() const;
 	const glm::vec3& getCamZ() const;
 	const glm::vec3& getViewDirection() const;
-
+	
 	static glm::mat4 GetNormalMatrix(const glm::mat4& m);
 	static glm::mat4 GetRotationMatrix(const glm::mat4& viewMatrix);
-
+	
 private:
 
     void rotateFirstPerson(float yaw, float pitch);

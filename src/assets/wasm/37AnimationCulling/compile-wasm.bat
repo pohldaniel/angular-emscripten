@@ -76,6 +76,7 @@ emcc^
  Nuklear/NkJoystick.cpp^
  Physics/BltContext.cpp^
  Physics/BltDebugDrawer.cpp^
+ Physics/BltMousePicker.cpp^
  states/StateMachine.cpp^
  states/AnimationCulling.cpp^
  libimgui.a^
